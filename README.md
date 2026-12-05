@@ -8,6 +8,16 @@ Backend: Java 23, Spring Boot, Spring Security (JWT)
 
 Infrastructure: Docker, MySQL
 
+
+## 🐳 Lancer avec Docker (recommandé)
+
+```bash
+cp .env.example .env      # puis mettre de vrais mots de passe et une clé JWT (openssl rand -base64 48)
+docker compose up --build # -> http://localhost:8088
+```
+MySQL, l'API Spring Boot et le front Angular (servi par nginx, qui relaie `/api` vers l'API) démarrent ensemble.
+À chaque push sur `main`, GitHub Actions publie les images sur GHCR et redéploie la démo en ligne.
+
 ⚙️ Prérequis
 Avant de commencer, assurez-vous d'avoir :
 
