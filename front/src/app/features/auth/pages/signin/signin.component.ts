@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -51,7 +51,21 @@ export class SigninComponent {
     });
   }
 
+  private host = inject(ElementRef<HTMLElement>);
+
   connection() {
+    // L'autoremplissage du navigateur (Chrome) écrit dans les champs sans prévenir Angular :
+    // on recopie les valeurs visibles dans le formulaire avant de le valider.
+    const root: HTMLElement = this.host.nativeElement;
+    for (const name of ['email', 'password']) {
+      const input = root.querySelector<HTMLInputElement>(`input[formControlName="${name}"]`);
+      const control = this.form.get(name);
+      if (input?.value && !control?.value) control?.setValue(input.value);
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
     const loginRequest = this.form.value as LoginRequest;
     this.authService.login(loginRequest).subscribe({
       next: (response: AuthSuccess) => {
