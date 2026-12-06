@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { BanneerConnectedComponent } from '../../../../shared/banneer-connected/banneer-connected.component';
 import { Router } from '@angular/router';
 import { ArticleService } from '../../service/article.service';
@@ -7,7 +8,7 @@ import { NgFor, CommonModule, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-articles',
-  imports: [BanneerConnectedComponent, NgFor, CommonModule, NgIf],
+  imports: [BanneerConnectedComponent, NgFor, CommonModule, NgIf, MatIconModule],
   templateUrl: './articles.component.html',
   styleUrl: './articles.component.css',
 })
@@ -17,9 +18,45 @@ export class ArticlesComponent {
 
   isDropdownOpen = false; // État du menu déroulant
 
-  sortOptions = ['date', 'titre']; // Options de tri
-  currentSort: string | null = null;
-  sortAscending = true; // Indique si le tri est croissant ou décroissant
+  sortChoices = [
+    { key: 'date', label: 'Date' },
+    { key: 'author', label: 'Auteur' },
+    { key: 'titre', label: 'Titre' },
+  ];
+  currentSort: string = 'date';
+  sortAscending = false; // Par défaut : les plus récents d'abord
+
+  /** Thèmes cochés dans le filtre (vide = tous les thèmes). */
+  selectedThemes = new Set<string>();
+
+  get sortLabel(): string {
+    return this.sortChoices.find((o) => o.key === this.currentSort)?.label ?? 'Date';
+  }
+
+  /** Thèmes présents dans le fil, triés par ordre alphabétique. */
+  get availableThemes(): string[] {
+    return [...new Set(this.articles.map((a) => a.theme).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  }
+
+  get filteredArticles(): Article[] {
+    if (this.selectedThemes.size === 0) return this.articles;
+    return this.articles.filter((a) => this.selectedThemes.has(a.theme));
+  }
+
+  toggleTheme(theme: string) {
+    if (this.selectedThemes.has(theme)) this.selectedThemes.delete(theme);
+    else this.selectedThemes.add(theme);
+  }
+
+  clearThemes() {
+    this.selectedThemes.clear();
+  }
+
+  /** Ferme le menu de tri quand on clique ailleurs dans la page. */
+  @HostListener('document:click')
+  closeDropdown() {
+    this.isDropdownOpen = false;
+  }
   subscription: any;
 
   constructor(private router: Router) {}
@@ -30,6 +67,7 @@ export class ArticlesComponent {
         ...article,
         date: new Date(article.date), // Convertit la chaîne en objet Date
       }));
+      this.sortArticles();
     });
   }
 
@@ -45,9 +83,9 @@ export class ArticlesComponent {
       // Même critère : on inverse l'ordre
       this.sortAscending = !this.sortAscending;
     } else {
-      // Nouveau critère : ordre ascendant par défaut
+      // Nouveau critère : dates récentes d'abord, sinon ordre alphabétique
       this.currentSort = sortKey;
-      this.sortAscending = true;
+      this.sortAscending = sortKey !== 'date';
     }
     this.sortArticles();
     this.isDropdownOpen = false; // Ferme le dropdown après sélection

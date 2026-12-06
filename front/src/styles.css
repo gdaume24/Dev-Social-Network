@@ -48,3 +48,6 @@ input.input:focus, textarea:focus, .input:focus {
 /* Cartes d'articles : relief léger au survol */
 .article { transition: box-shadow 0.15s, transform 0.15s; }
 .article:hover { box-shadow: 0 6px 18px rgba(31, 27, 46, 0.10); transform: translateY(-2px); }
+
+/* Menu du compte : « Se déconnecter » en rouge */
+.mat-mdc-menu-item.logout-item, .mat-mdc-menu-item.logout-item .mat-icon { color: #c52121; }

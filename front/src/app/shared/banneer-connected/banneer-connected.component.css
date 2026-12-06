@@ -75,3 +75,11 @@ p {
     overflow: hidden;
   }
 }
+
+/* L'avatar ouvre le menu du compte */
+#profile-button { border-radius: 50%; padding: 0; margin-right: 20px; }
+#profile-button #user-icon { margin-right: 0; transition: box-shadow 0.15s; border-radius: 50%; }
+#profile-button:hover #user-icon { box-shadow: 0 0 0 3px rgba(116, 81, 235, 0.25); }
+@media (max-width: 600px) {
+  #profile-button { display: none; }
+}

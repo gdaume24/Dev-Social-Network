@@ -1,9 +1,6 @@
 <div class="banner">
   <img id="logo" src="/logo.svg" alt="Dev Social Network" />
   <div class="menu">
-    <button class="large-display-buttons" (click)="logout()">
-      <p class="disconnect-text">Se déconnecter</p>
-    </button>
     <button class="large-display-buttons" (click)="navigateToArticles()">
       <p [class.purple-text]="articleRoute">Articles</p>
     </button>
@@ -15,12 +12,23 @@
       <p [class.purple-text]="themeRoute">Thèmes</p>
     </button>
     <button
-    class="large-display-buttons"
-    (click)="navigateToProfile()"
-    id="profile-button"
+      class="large-display-buttons"
+      [matMenuTriggerFor]="userMenu"
+      id="profile-button"
+      aria-label="Menu du compte"
     >
-      <img id="user-icon" src="/user-icon.png" alt="image" />
+      <img id="user-icon" src="/user-icon.png" alt="" />
     </button>
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <button mat-menu-item (click)="navigateToProfile()">
+        <mat-icon>account_circle</mat-icon>
+        <span>Mon profil</span>
+      </button>
+      <button mat-menu-item (click)="logout()" class="logout-item">
+        <mat-icon>logout</mat-icon>
+        <span>Se déconnecter</span>
+      </button>
+    </mat-menu>
     <button mat-icon-button [matMenuTriggerFor]="menu">
       <mat-icon id="menu-deroulant">menu</mat-icon>
     </button>
