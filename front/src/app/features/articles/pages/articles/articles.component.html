@@ -4,31 +4,60 @@
     Créer un article
   </button>
 
-  <div class="trier-par-container">
-    <div class="trier-par-toggler" (click)="toggleDropdown()">
-      Trier par <img src="/icons8-flèche-bas-50.png" class="arrow_icon" [class.rotate]="isDropdownOpen"/>
-    </div>
-    <div class="dropdown-content" *ngIf="isDropdownOpen">
-      <div class="dropdown-item" (click)="sortBy('date')">Date</div>
-      <div class="dropdown-item" (click)="sortBy('author')">Auteur</div>
-      <div class="dropdown-item" (click)="sortBy('titre')">Titre</div>
-    </div>
+  <div class="sort">
+    <button class="sort-toggle" (click)="toggleDropdown($event)" [attr.aria-expanded]="isDropdownOpen">
+      <mat-icon>sort</mat-icon>
+      <span>Trier par : <strong>{{ sortLabel }}</strong></span>
+      <mat-icon class="chevron" [class.open]="isDropdownOpen">expand_more</mat-icon>
+    </button>
+    @if (isDropdownOpen) {
+      <div class="sort-menu">
+        @for (option of sortChoices; track option.key) {
+          <button class="sort-option" [class.active]="currentSort === option.key"
+                  [attr.aria-pressed]="currentSort === option.key" (click)="sortBy(option.key, $event)">
+            <span>{{ option.label }}</span>
+            @if (currentSort === option.key) {
+              <mat-icon>{{ sortAscending ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            }
+          </button>
+        }
+      </div>
+    }
   </div>
 </div>
 
+@if (availableThemes.length > 1) {
+  <div class="theme-filter" aria-label="Filtrer par thème">
+    <span class="filter-label">Thèmes :</span>
+    <button class="chip" [class.selected]="selectedThemes.size === 0" (click)="clearThemes()">Tous</button>
+    @for (theme of availableThemes; track theme) {
+      <button class="chip" [class.selected]="selectedThemes.has(theme)" [attr.aria-pressed]="selectedThemes.has(theme)"
+              (click)="toggleTheme(theme)">
+        @if (selectedThemes.has(theme)) { <mat-icon>check</mat-icon> }
+        {{ theme }}
+      </button>
+    }
+  </div>
+}
+
 <div class="articles-container">
-  <div class="article" *ngFor="let article of articles" (click)="goToArticleDetail(article.id)">
+  <div class="article" *ngFor="let article of filteredArticles" tabindex="0"
+       (click)="goToArticleDetail(article.id)" (keydown.enter)="goToArticleDetail(article.id)">
+    <span class="article-theme">{{ article.theme }}</span>
     <h3 class="article-title">{{ article.title }}</h3>
     <p class="article-meta">
       <span class="date">
-        {{ article.date | date:'short' }}
-      </span>      
+        {{ article.date | date:'dd/MM/yyyy' }}
+      </span>
       <span class="author">
-        {{ article.author }} 
+        {{ article.author }}
       </span>
     </p>
     <p class="article-content">
       {{ article.content }}
     </p>
   </div>
+  @if (articles.length && !filteredArticles.length) {
+    <p class="empty">Aucun article pour ces thèmes.</p>
+  }
 </div>

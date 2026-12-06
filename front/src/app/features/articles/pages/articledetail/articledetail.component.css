@@ -45,6 +45,9 @@ mat-icon {
     /* margin-left: 7rem; */
 }
 .article-content {
+  white-space: pre-line; /* garde les paragraphes et listes de l'article */
+  line-height: 1.6;
+  max-width: 820px;
     margin-top: 2rem;
     margin-right: 1.5rem;
 }
