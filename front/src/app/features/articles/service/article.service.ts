@@ -40,4 +40,14 @@ export class ArticleService {
       `${this.apiUrl}/${articleId}/comments`
     );
   }
+
+  /** Modifie un article (réservé à son auteur côté serveur). */
+  updateArticle(id: number, changes: Partial<ArticleRequest>): Observable<Article> {
+    return this.http.put<Article>(`${this.apiUrl}/${id}`, changes);
+  }
+
+  /** Supprime un article et ses commentaires (réservé à son auteur côté serveur). */
+  deleteArticle(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

@@ -5,4 +5,5 @@ export interface Article {
     content: string;
     date: Date;
     theme: string;
+    authorId?: number;
 }

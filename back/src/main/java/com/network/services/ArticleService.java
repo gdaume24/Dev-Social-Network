@@ -1,5 +1,9 @@
 package com.network.services;
 
+import org.springframework.transaction.annotation.Transactional;
+import com.network.exceptions.ForbiddenException;
+import com.network.exceptions.NotFoundException;
+
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
@@ -69,7 +73,8 @@ public class ArticleService {
     }
 
     public Article getArticleById(Long id) {
-        return articleRepository.findById(id).orElse(null);
+        return articleRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Article introuvable : " + id));
     }   
 
     public Comment addCommentToArticle(Long articleId, CommentRequest commentRequest) {
@@ -89,5 +94,53 @@ public class ArticleService {
 
     public List<Comment> getCommentsByArticleId(Long articleId) {
         return commentRepository.findByArticleId(articleId);
+    }
+
+    /**
+     * Modifie un article. Seul son auteur en a le droit.
+     * Les champs absents (null ou vides) de la requête ne sont pas modifiés.
+     */
+    @Transactional
+    public Article updateArticle(Long articleId, ArticleRequest request) {
+        Article article = getOwnedArticle(articleId);
+        if (request.getTitle() != null && !request.getTitle().isBlank()) {
+            article.setTitle(request.getTitle());
+        }
+        if (request.getContent() != null && !request.getContent().isBlank()) {
+            article.setContent(request.getContent());
+        }
+        if (request.getTheme() != null && !request.getTheme().isBlank()) {
+            Theme theme = themeRepository.findByName(request.getTheme());
+            if (theme == null) {
+                throw new NotFoundException("Thème introuvable : " + request.getTheme());
+            }
+            article.setTheme(theme);
+        }
+        return articleRepository.save(article);
+    }
+
+    /**
+     * Supprime un article et ses commentaires. Seul son auteur en a le droit.
+     */
+    @Transactional
+    public void deleteArticle(Long articleId) {
+        Article article = getOwnedArticle(articleId);
+        // Les commentaires pointent vers l'article (clé étrangère) : on les supprime d'abord.
+        commentRepository.deleteByArticleId(article.getId());
+        articleRepository.delete(article);
+    }
+
+    /**
+     * Contrôle d'autorisation : renvoie l'article s'il existe ET appartient à l'utilisateur connecté.
+     * 404 si l'article n'existe pas, 403 si quelqu'un d'autre en est l'auteur.
+     */
+    private Article getOwnedArticle(Long articleId) {
+        Article article = articleRepository.findById(articleId)
+                .orElseThrow(() -> new NotFoundException("Article introuvable : " + articleId));
+        User currentUser = userService.getAuthenticatedUser();
+        if (article.getUser() == null || !article.getUser().getId().equals(currentUser.getId())) {
+            throw new ForbiddenException("Seul l'auteur peut modifier ou supprimer cet article");
+        }
+        return article;
     }
 }

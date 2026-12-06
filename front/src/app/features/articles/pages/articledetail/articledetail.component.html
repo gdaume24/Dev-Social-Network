@@ -5,8 +5,33 @@
         <button class="back_button" (click)="navigateBack()">
             <mat-icon>west</mat-icon>
         </button>
-        <p class="article-title" id="bold-text">{{ article?.title }}</p>
+        @if (!editing) {
+            <p class="article-title" id="bold-text">{{ article?.title }}</p>
+        }
+        @if (isAuthor && !editing) {
+            <div class="owner-actions">
+                <button class="action-button" (click)="startEdit()">
+                    <mat-icon>edit</mat-icon> Modifier
+                </button>
+                <button class="action-button danger" (click)="confirmingDelete = true">
+                    <mat-icon>delete</mat-icon> Supprimer
+                </button>
+            </div>
+        }
     </div>
+
+    @if (confirmingDelete) {
+        <div class="confirm-box" role="alertdialog" aria-labelledby="confirm-text">
+            <p id="confirm-text">Supprimer définitivement cet article et ses commentaires ?</p>
+            <div class="confirm-actions">
+                <button class="action-button" (click)="confirmingDelete = false">Annuler</button>
+                <button class="action-button danger filled" (click)="deleteArticle()">Supprimer</button>
+            </div>
+        </div>
+    }
+    @if (errorMessage) {
+        <p class="error-text">{{ errorMessage }}</p>
+    }
    
     <!-- Contenu principal -->
     <div class="article-detail-container">
@@ -21,9 +46,22 @@
                 Thème : {{ article?.theme }}
             </span>
         </div>
-        <p class="article-content">
-            {{ article?.content }}
-        </p>
+        @if (editing) {
+            <form [formGroup]="editForm" class="edit-form" (ngSubmit)="saveEdit()">
+                <label for="edit-title">Titre</label>
+                <input id="edit-title" class="input" formControlName="title" />
+                <label for="edit-content">Contenu</label>
+                <textarea id="edit-content" class="input edit-content" formControlName="content" rows="12"></textarea>
+                <div class="confirm-actions">
+                    <button type="button" class="action-button" (click)="editing = false">Annuler</button>
+                    <button type="submit" class="action-button filled" [disabled]="editForm.invalid">Enregistrer</button>
+                </div>
+            </form>
+        } @else {
+            <p class="article-content">
+                {{ article?.content }}
+            </p>
+        }
         <hr />
         <p class="commentaires-label">
             Commentaires

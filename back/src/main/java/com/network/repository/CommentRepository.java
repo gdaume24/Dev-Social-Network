@@ -7,4 +7,7 @@ import com.network.models.Comment;
 
 public interface CommentRepository extends JpaRepository<Comment, Long> {
    List<Comment> findByArticleId(Long articleId);
+
+   /** Supprime tous les commentaires d'un article (avant de supprimer l'article lui-même). */
+   void deleteByArticleId(Long articleId);
 }

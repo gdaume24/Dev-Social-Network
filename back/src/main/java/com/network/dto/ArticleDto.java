@@ -16,4 +16,6 @@ public class ArticleDto {
     private String content;
     private LocalDateTime date;
     private String theme;
+    /** Identifiant de l'auteur : permet au front d'afficher Modifier / Supprimer à l'auteur seulement. */
+    private Long authorId;
 }
