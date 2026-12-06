@@ -9,16 +9,26 @@
         <form [formGroup]="form" (submit)="connection()">
             <div class="form-group">
                 <label for="username">E-mail ou nom d'utilisateur</label>
-                <input class="input" type="text" formControlName="email">
+                <input class="input" type="text" autocomplete="username" formControlName="email">
             </div>
             <div class="form-group">
                 <label for="password">Mot de passe</label>
-                <input class="input" type="text" formControlName="password">
+                <div class="password-wrapper">
+                    <input class="input" id="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" formControlName="password">
+                    <button type="button" class="toggle-password" (click)="showPassword = !showPassword"
+                        [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+                        <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                </div>
                 <div *ngIf="errorMessage" class="error-message-container">
                     <p class="error-message">{{ errorMessage }}</p>
                 </div>
             </div>
             <button type="submit" class="submit-button" [disabled]="form.invalid">Se connecter</button>
         </form>
+        <div class="demo-account">
+            <p>Compte de démonstration : <strong>demo&#64;devsocial.fr</strong> / <strong>Demo2026&#64;</strong></p>
+            <button type="button" class="demo-button" (click)="fillDemoAccount()">Remplir avec le compte démo</button>
+        </div>
     </div>
 </div>
