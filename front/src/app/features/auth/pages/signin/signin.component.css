@@ -95,3 +95,36 @@ form {
 /* Encadré du compte de démonstration */
 .demo-account { margin-top: 24px; padding: 12px 16px; border: 1px dashed #7763c5; border-radius: 8px; text-align: center; font-size: 14px; }
 .demo-button { margin-top: 8px; background: none; border: 1px solid #7763c5; color: #7763c5; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+
+/* Grand écran : formulaire centré dans l'espace sous le bandeau, présenté dans une carte */
+@media (min-width: 601px) {
+  .content-box {
+    position: relative;
+    min-height: calc(100vh - 4rem);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem 8vh;
+  }
+  .back_button {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .center-box {
+    flex-grow: 0;
+    background: #fff;
+    border: 1px solid #ececf3;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(31, 27, 46, 0.08);
+    padding: 2rem 3rem 2.25rem;
+  }
+  .header {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .form-group {
+    margin-bottom: 28px;
+  }
+}

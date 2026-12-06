@@ -2,7 +2,8 @@
   /* Prend toute la hauteur de l'écran et centre son contenu dans les deux sens */
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 2rem 1rem;
+  /* Plus d'espace en bas qu'en haut : le bloc se place au « centre optique », un peu au-dessus du milieu */
+  padding: 2rem 1rem 14vh;
   display: flex;
   flex-direction: column;
   align-items: center;

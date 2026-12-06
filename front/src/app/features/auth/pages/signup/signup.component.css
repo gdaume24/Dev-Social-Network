@@ -110,3 +110,36 @@ form {
 /* Retouches : libellés alignés à gauche et champs de même largeur (comme la page de connexion) */
 .form-group { width: 15rem; align-items: stretch; }
 .form-group .input { width: 100%; box-sizing: border-box; }
+
+/* Grand écran : formulaire centré dans l'espace sous le bandeau, présenté dans une carte */
+@media (min-width: 601px) {
+  .content-box {
+    position: relative;
+    min-height: calc(100vh - 4rem);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem 8vh;
+  }
+  .back_button {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .center-box {
+    flex-grow: 0;
+    background: #fff;
+    border: 1px solid #ececf3;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(31, 27, 46, 0.08);
+    padding: 2rem 3rem 2.25rem;
+  }
+  .header {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .form-group {
+    margin-bottom: 28px;
+  }
+}
