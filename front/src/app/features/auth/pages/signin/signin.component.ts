@@ -24,6 +24,12 @@ import { NgIf } from '@angular/common';
   styleUrl: './signin.component.css',
 })
 export class SigninComponent {
+  showPassword = false;
+
+  /** Remplit le formulaire avec le compte de démonstration (données de départ). */
+  fillDemoAccount(): void {
+    this.form.patchValue({ email: 'demo@devsocial.fr', password: 'Demo2026@' });
+  }
   authService = inject(AuthService);
   form: FormGroup;
   errorMessage?: string

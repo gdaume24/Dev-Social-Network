@@ -24,6 +24,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './signup.component.css',
 })
 export class SignupComponent {
+  showPassword = false;
   authService = inject(AuthService);
   form: FormGroup;
   errorMessage?: string;
