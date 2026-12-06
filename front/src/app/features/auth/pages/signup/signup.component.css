@@ -91,8 +91,11 @@ form {
     flex-direction: column;
     align-items: center;
   }
-  img {
+  #image {
     margin-top: 33px;
+    width: 14rem;
+    max-width: 80vw;
+    margin-bottom: 1rem;
   }
   .header {
     margin-top: 5px;
@@ -103,3 +106,7 @@ form {
 .password-wrapper { position: relative; display: flex; align-items: center; }
 .password-wrapper .input { width: 100%; padding-right: 2.5rem; box-sizing: border-box; }
 .toggle-password { position: absolute; right: 0.4rem; background: none; border: none; cursor: pointer; color: #666; display: flex; }
+
+/* Retouches : libellés alignés à gauche et champs de même largeur (comme la page de connexion) */
+.form-group { width: 15rem; align-items: stretch; }
+.form-group .input { width: 100%; box-sizing: border-box; }
