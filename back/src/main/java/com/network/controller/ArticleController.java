@@ -6,7 +6,9 @@ import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -104,5 +106,23 @@ public class ArticleController {
         return ResponseEntity.ok().body(articleService.getCommentsByArticleId(articleId).stream()
                 .map(commentMapper::toDto)
                 .toList());
+    }
+
+    /*
+     * Modifie un article (réservé à son auteur, sinon 403).
+     */
+    @PutMapping("/{articleId}")
+    public ResponseEntity<?> updateArticle(@PathVariable("articleId") Long articleId, @RequestBody ArticleRequest articleRequest) {
+        Article article = articleService.updateArticle(articleId, articleRequest);
+        return ResponseEntity.ok().body(articleMapper.toDto(article));
+    }
+
+    /*
+     * Supprime un article et ses commentaires (réservé à son auteur, sinon 403).
+     */
+    @DeleteMapping("/{articleId}")
+    public ResponseEntity<Void> deleteArticle(@PathVariable("articleId") Long articleId) {
+        articleService.deleteArticle(articleId);
+        return ResponseEntity.noContent().build();
     }
 }

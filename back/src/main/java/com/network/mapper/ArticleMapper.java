@@ -14,7 +14,8 @@ public class ArticleMapper {
             article.getAuthor(),
             article.getContent(),
             article.getDate(),
-            article.getTheme().getName() // Récupère uniquement le nom du thème
+            article.getTheme().getName(), // Récupère uniquement le nom du thème
+            article.getUser() != null ? article.getUser().getId() : null
         );
     }
 }

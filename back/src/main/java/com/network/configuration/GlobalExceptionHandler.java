@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import com.network.exceptions.ForbiddenException;
+import com.network.exceptions.NotFoundException;
 import com.network.exceptions.UnauthorizedException;
 import com.network.payload.response.ErrorResponse;
 
@@ -32,5 +34,15 @@ public class GlobalExceptionHandler {
             Instant.now()
         );
         return ResponseEntity.status(401).body(errorResponse);
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ErrorResponse> handleForbiddenException(ForbiddenException ex) {
+        return ResponseEntity.status(403).body(new ErrorResponse(403, "Forbidden", ex.getMessage(), Instant.now()));
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFoundException(NotFoundException ex) {
+        return ResponseEntity.status(404).body(new ErrorResponse(404, "Not Found", ex.getMessage(), Instant.now()));
     }
 }
