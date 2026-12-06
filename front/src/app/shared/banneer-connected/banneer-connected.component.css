@@ -1,10 +1,11 @@
 .banner {
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid #e5e7eb;
   display: flex;
   align-items: center;
 }
 #logo {
-  width: 6rem;
+  height: 2.6rem;
+  width: auto;
   margin: 1rem;
   margin-left: 1.2rem;
   margin-top: 0.5rem;
