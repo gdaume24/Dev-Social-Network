@@ -75,10 +75,12 @@ export class ArticlesComponent {
     this.router.navigate(['/new-article']);
   }
 
-  toggleDropdown() {
+  toggleDropdown(event?: Event) {
+    event?.stopPropagation(); // évite que le clic ferme aussitôt le menu (écouteur sur le document)
     this.isDropdownOpen = !this.isDropdownOpen;
   }
-  sortBy(sortKey: string) {
+  sortBy(sortKey: string, event?: Event) {
+    event?.stopPropagation();
     if (this.currentSort === sortKey) {
       // Même critère : on inverse l'ordre
       this.sortAscending = !this.sortAscending;

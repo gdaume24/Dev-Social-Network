@@ -4,17 +4,17 @@
     Créer un article
   </button>
 
-  <div class="sort" (click)="$event.stopPropagation()">
-    <button class="sort-toggle" (click)="toggleDropdown()" [attr.aria-expanded]="isDropdownOpen" aria-haspopup="listbox">
+  <div class="sort">
+    <button class="sort-toggle" (click)="toggleDropdown($event)" [attr.aria-expanded]="isDropdownOpen">
       <mat-icon>sort</mat-icon>
       <span>Trier par : <strong>{{ sortLabel }}</strong></span>
       <mat-icon class="chevron" [class.open]="isDropdownOpen">expand_more</mat-icon>
     </button>
     @if (isDropdownOpen) {
-      <div class="sort-menu" role="listbox">
+      <div class="sort-menu">
         @for (option of sortChoices; track option.key) {
-          <button class="sort-option" role="option" [class.active]="currentSort === option.key"
-                  [attr.aria-selected]="currentSort === option.key" (click)="sortBy(option.key)">
+          <button class="sort-option" [class.active]="currentSort === option.key"
+                  [attr.aria-pressed]="currentSort === option.key" (click)="sortBy(option.key, $event)">
             <span>{{ option.label }}</span>
             @if (currentSort === option.key) {
               <mat-icon>{{ sortAscending ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
@@ -41,7 +41,8 @@
 }
 
 <div class="articles-container">
-  <div class="article" *ngFor="let article of filteredArticles" (click)="goToArticleDetail(article.id)">
+  <div class="article" *ngFor="let article of filteredArticles" tabindex="0"
+       (click)="goToArticleDetail(article.id)" (keydown.enter)="goToArticleDetail(article.id)">
     <span class="article-theme">{{ article.theme }}</span>
     <h3 class="article-title">{{ article.title }}</h3>
     <p class="article-meta">
